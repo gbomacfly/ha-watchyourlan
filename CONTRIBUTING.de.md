@@ -27,6 +27,6 @@ Zum Ausprobieren kopierst oder verlinkst du `custom_components/watchyourlan` in 
 
 ## Versionen
 
-Die Version steht in `custom_components/watchyourlan/manifest.json` und in beiden Changelogs. Ein Tag wie `v1.0.0` erzeugt das Release auf GitHub, und HACS bietet es als Update an.
+Die Version steht in `custom_components/watchyourlan/manifest.json` und in beiden Changelogs. Ein Tag wie `v1.0.0` erzeugt das Release auf GitHub, und der Marketplace von Home Assistant bietet es als Update an.
 
 Für dieses Projekt gilt der [Contributor Covenant](CODE_OF_CONDUCT.de.md).

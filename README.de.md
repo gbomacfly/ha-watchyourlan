@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/gbomacfly/ha-watchyourlan/actions/workflows/ci.yml/badge.svg)](https://github.com/gbomacfly/ha-watchyourlan/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/gbomacfly/ha-watchyourlan)](https://github.com/gbomacfly/ha-watchyourlan/releases)
-[![HACS](https://img.shields.io/badge/HACS-eigenes%20Repository-41BDF5.svg)](https://hacs.xyz)
+[![Marketplace](https://img.shields.io/badge/Marketplace-%C3%BCber%20Link-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace)
 [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
 
 Diese Integration bringt die Geräte, die [WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN) in deinem Netzwerk findet, nach Home Assistant: wer zu Hause ist, wie viele Geräte online sind und welches Gerät neu ist.
@@ -21,12 +21,14 @@ Läuft WatchYourLAN als App (Add-on) in Home Assistant, schalte in der Konfigura
 
 ## Installation
 
-### Mit HACS
+### Mit dem Marketplace
 
-[![Dieses Repository in HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gbomacfly&repository=ha-watchyourlan&category=integration)
+[![Dieses Repository im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gbomacfly&repository=ha-watchyourlan&category=integration)
 
-1. Klicke auf den Knopf. Oder öffne HACS, wähle oben rechts im Menü **Benutzerdefinierte Repositories** und füge `https://github.com/gbomacfly/ha-watchyourlan` mit dem Typ **Integration** hinzu.
-2. Lade **WatchYourLAN** herunter und starte Home Assistant neu.
+1. Klicke auf den Knopf. Oder öffne **Einstellungen > Marketplace**, klicke oben rechts auf **Über Link hinzufügen** und gib `https://github.com/gbomacfly/ha-watchyourlan` ein.
+2. Installiere **WatchYourLAN** und starte Home Assistant neu.
+
+Der Marketplace gehört seit 2026.11 zu Home Assistant und ersetzt HACS. In Home Assistant 2026.10 öffnest du HACS, wählst oben rechts im Menü **Benutzerdefinierte Repositories** und fügst dieselbe Adresse mit dem Typ **Integration** hinzu.
 
 ### Von Hand
 
@@ -97,7 +99,7 @@ Für Geräte, die WatchYourLAN findet, während Home Assistant nicht läuft, lö
 
 ## Entfernen
 
-Lösche WatchYourLAN unter **Einstellungen > Geräte & Dienste**, entferne es danach in HACS und starte Home Assistant neu.
+Lösche WatchYourLAN unter **Einstellungen > Geräte & Dienste**, deinstalliere es danach im Marketplace und starte Home Assistant neu.
 
 ## Mehr
 
