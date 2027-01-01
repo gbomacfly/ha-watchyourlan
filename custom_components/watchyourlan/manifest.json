@@ -1,6 +1,7 @@
 {
   "domain": "watchyourlan",
   "name": "WatchYourLAN",
+  "categories": ["computers_network", "presence_location"],
   "codeowners": ["@gbomacfly"],
   "config_flow": true,
   "documentation": "https://github.com/gbomacfly/ha-watchyourlan",
