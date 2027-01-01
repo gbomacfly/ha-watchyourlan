@@ -7,7 +7,13 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from .api import WatchYourLanClient
 from .coordinator import WatchYourLanConfigEntry, WatchYourLanCoordinator
 
-PLATFORMS = [Platform.BUTTON, Platform.DEVICE_TRACKER, Platform.EVENT, Platform.SENSOR]
+PLATFORMS = [
+    Platform.BINARY_SENSOR,
+    Platform.BUTTON,
+    Platform.DEVICE_TRACKER,
+    Platform.EVENT,
+    Platform.SENSOR,
+]
 
 
 async def async_setup_entry(

@@ -37,6 +37,7 @@ class Host:
     vendor: str
     interface: str
     last_seen: str
+    ports: tuple[int, ...] | None  # open ones, None without a port scan
     tags: tuple[str, ...]
     known: bool
     online: bool
@@ -47,15 +48,19 @@ class Host:
         vendor = data.get("Hw") or ""
         if vendor.startswith("(Unknown"):  # a random or virtual address
             vendor = ""
+        scan = data.get("PortScan") or {}
         return cls(
             id=int(data["ID"]),
             mac=str(data["Mac"]).lower(),
             name=data.get("Name") or "",
-            hostname=data.get("DNS") or "",
+            hostname=(data.get("DNS") or "").rstrip("."),  # "printer.lan."
             ip=data.get("IP") or "",
             vendor=vendor,
             interface=data.get("Iface") or "",
             last_seen=data.get("Date") or "",
+            ports=tuple(sorted(int(entry["Port"]) for entry in scan.get("Ports") or ()))
+            if scan.get("ScannedAt")
+            else None,
             tags=tuple(data.get("Tags") or ()),
             known=bool(data.get("Known")),
             online=bool(data.get("Now")),

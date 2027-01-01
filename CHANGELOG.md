@@ -2,6 +2,16 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## [1.1.0] - 2027-01-01
+
+### Added
+
+- Each device shows its IP address, its interface, when it was last seen, whether it is known and, after a port scan, its open ports. Before, these were only attributes of the device tracker.
+
+### Changed
+
+- Names from the DNS no longer end with a dot, for example `printer.lan` instead of `printer.lan.`.
+
 ## [1.0.1] - 2027-01-01
 
 ### Changed

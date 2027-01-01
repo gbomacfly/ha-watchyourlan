@@ -79,6 +79,61 @@ async def test_device(hass: HomeAssistant, serve, entry) -> None:
     assert (second.name, second.manufacturer) == ("device 2", None)
 
 
+async def test_host_sensors(hass: HomeAssistant, serve, entry) -> None:
+    """Each device shows what WatchYourLAN knows about it."""
+    await hass.config.async_set_time_zone("Europe/Berlin")
+    scan = {
+        "ScannedAt": "2027-01-01 11:00:00",
+        "Ports": [{"Port": 443}, {"Port": 22}],
+    }
+    serve(host(1, Known=1, PortScan=scan), host(2))
+    await setup(hass, entry)
+
+    def value(name: str) -> str | None:
+        state = hass.states.get(name)
+        return state and state.state
+
+    assert value("sensor.device_1_ip_address") == "192.0.2.1"
+    assert value("sensor.device_1_interface") == "eth0"
+    assert value("sensor.device_1_last_seen") == "2027-01-01T11:00:00+00:00"
+    assert value("sensor.device_1_open_ports") == "22, 443"
+    assert value("binary_sensor.device_1_known") == "on"
+    assert value("binary_sensor.device_2_known") == "off"
+    assert value("sensor.device_2_open_ports") is None
+
+    # Online, the time only changes from time to time, and a port scan can come later
+    nothing = scan | {"Ports": None}
+    serve(
+        host(1, Date="2027-01-01 12:02:00"), host(2, IP="192.0.2.9", PortScan=nothing)
+    )
+    await update(hass, entry)
+    assert value("sensor.device_1_last_seen") == "2027-01-01T11:00:00+00:00"
+    assert value("binary_sensor.device_1_known") == "off"
+    assert value("sensor.device_2_ip_address") == "192.0.2.9"
+    assert value("sensor.device_2_open_ports") == "-"
+
+    serve(
+        host(1, Date="2027-01-01 12:16:00"), host(2, Date="2027-01-01 12:04:00", Now=0)
+    )
+    await update(hass, entry)
+    assert value("sensor.device_1_last_seen") == "2027-01-01T11:16:00+00:00"
+    assert value("sensor.device_2_last_seen") == "2027-01-01T11:04:00+00:00"
+
+    serve(host(1))
+    await update(hass, entry)
+    assert value("sensor.device_2_ip_address") is None
+    serve(host(1), host(2))
+    await update(hass, entry)
+    assert value("sensor.device_2_ip_address") == "192.0.2.2"
+
+
+async def test_hostname(hass: HomeAssistant, serve, entry) -> None:
+    """The dot at the end of a full name from the DNS is left out."""
+    serve(host(1, Name="", DNS="printer.lan."))
+    await setup(hass, entry)
+    assert trackers(hass) == {"printer.lan"}
+
+
 async def test_sensors(hass: HomeAssistant, serve, entry) -> None:
     """The sensors count devices."""
     serve(host(1, Known=1), host(2), host(3, Now=0))

@@ -12,8 +12,8 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .api import Host
-from .const import CONF_DEVICES, DEVICES_KNOWN
 from .coordinator import WatchYourLanConfigEntry, WatchYourLanCoordinator
+from .entity import host_device_info
 
 PARALLEL_UPDATES = 0
 
@@ -25,7 +25,6 @@ async def async_setup_entry(
 ) -> None:
     """Add a tracker for each device, now and whenever a new one shows up."""
     coordinator = entry.runtime_data
-    only_known = entry.options.get(CONF_DEVICES) == DEVICES_KNOWN
     registry = dr.async_get(hass)
     added: set[str] = set()
 
@@ -33,11 +32,7 @@ async def async_setup_entry(
     def update() -> None:
         if not coordinator.last_update_success:
             return
-        wanted = {
-            mac
-            for mac, host in coordinator.data.hosts.items()
-            if host.known or not only_known
-        }
+        wanted = set(coordinator.wanted)
 
         # Deleted in WatchYourLAN, or no longer known. Also those from before a restart.
         for device in dr.async_entries_for_config_entry(registry, entry.entry_id):
@@ -88,11 +83,7 @@ class WatchYourLanTracker(CoordinatorEntity[WatchYourLanCoordinator], ScannerEnt
     @property
     def device_info(self) -> DeviceInfo:
         """Return the device. Its MAC address connects it with other integrations."""
-        return DeviceInfo(
-            connections={(dr.CONNECTION_NETWORK_MAC, self._host.mac)},
-            name=self._host.label,
-            manufacturer=self._host.vendor or None,
-        )
+        return host_device_info(self._host)
 
     def _set_host(self, host: Host) -> None:
         self._host = host

@@ -9,7 +9,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .api import Host, WatchYourLanClient, WatchYourLanError
-from .const import DOMAIN, LOGGER, SCAN_INTERVAL
+from .const import CONF_DEVICES, DEVICES_KNOWN, DOMAIN, LOGGER, SCAN_INTERVAL
 
 type WatchYourLanConfigEntry = ConfigEntry[WatchYourLanCoordinator]
 
@@ -43,6 +43,16 @@ class WatchYourLanCoordinator(DataUpdateCoordinator[WatchYourLanData]):
             update_interval=SCAN_INTERVAL,
         )
         self.client = client
+
+    @property
+    def wanted(self) -> dict[str, Host]:
+        """Return the devices that should be in Home Assistant, by MAC address."""
+        only_known = self.config_entry.options.get(CONF_DEVICES) == DEVICES_KNOWN
+        return {
+            mac: host
+            for mac, host in self.data.hosts.items()
+            if host.known or not only_known
+        }
 
     async def _async_update_data(self) -> WatchYourLanData:
         try:

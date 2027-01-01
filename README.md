@@ -55,13 +55,17 @@ If a login such as Authelia or ForAuth protects WatchYourLAN, use an address tha
 | Entity | Content |
 | ------ | ------- |
 | Device tracker, one for each device | **Home** if the device answered the last scan, otherwise **Away**. Attributes: IP and MAC address, host name, vendor, interface, known or not, tags, and when it was last seen while it is offline. |
-| Sensors | Number of devices: all, online, offline, known and unknown |
+| Sensors for each device | IP address, interface and when it was last seen. After a port scan in WatchYourLAN also the open ports. |
+| **Known**, for each device | Whether you marked the device as known in WatchYourLAN |
+| Sensors of WatchYourLAN | Number of devices: all, online, offline, known and unknown |
 | Event **New device** | Triggers when WatchYourLAN finds a device for the first time. Attributes: `name`, `ip`, `mac`, `vendor`, `interface`, `url` |
 | Button **Scan now** | Starts a scan right away |
 
 - Home Assistant asks WatchYourLAN every 30 seconds. How fast a device appears or disappears therefore mostly depends on the scan interval in WatchYourLAN.
 - If you rename a device in WatchYourLAN, its name changes in Home Assistant too. If you delete it there, it disappears here as well.
-- If another integration knows a device by the same MAC address, Home Assistant shows both as one device.
+- If another integration knows a device by the same MAC address, Home Assistant links the two.
+- **Last seen** changes at most every 15 minutes while a device is online. This keeps the database of Home Assistant small. WatchYourLAN needs the same time zone as Home Assistant, in Docker you set it with `TZ`.
+- If you don't need an entity, disable it in its settings.
 - You can assign a device tracker to a person, for example the one of their phone. Turn off the private (random) Wi-Fi address of the phone for your network, or it may appear as a new device again and again.
 
 ## Example: a message for each new device

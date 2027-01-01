@@ -59,6 +59,11 @@
     }
   },
   "entity": {
+    "binary_sensor": {
+      "host_known": {
+        "name": "Bekannt"
+      }
+    },
     "button": {
       "scan": {
         "name": "Jetzt scannen"
@@ -96,6 +101,18 @@
       "unknown": {
         "name": "Unbekannt",
         "unit_of_measurement": "Geräte"
+      },
+      "host_ip": {
+        "name": "IP-Adresse"
+      },
+      "host_interface": {
+        "name": "Interface"
+      },
+      "host_last_seen": {
+        "name": "Zuletzt gesehen"
+      },
+      "host_ports": {
+        "name": "Offene Ports"
       }
     }
   },

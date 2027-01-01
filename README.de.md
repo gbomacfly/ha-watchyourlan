@@ -55,13 +55,17 @@ Schützt ein Login wie Authelia oder ForAuth dein WatchYourLAN, nimm eine Adress
 | Entität | Inhalt |
 | ------- | ------ |
 | Geräte-Tracker, einer je Gerät | **Zuhause**, wenn das Gerät beim letzten Scan geantwortet hat, sonst **Abwesend**. Attribute: IP- und MAC-Adresse, Hostname, Hersteller, Interface, bekannt oder nicht, Tags und bei Geräten, die offline sind, wann sie zuletzt gesehen wurden. |
-| Sensoren | Anzahl der Geräte: alle, online, offline, bekannt und unbekannt |
+| Sensoren je Gerät | IP-Adresse, Interface und wann es zuletzt gesehen wurde. Nach einem Portscan in WatchYourLAN auch die offenen Ports. |
+| **Bekannt**, je Gerät | Ob du das Gerät in WatchYourLAN als bekannt markiert hast |
+| Sensoren von WatchYourLAN | Anzahl der Geräte: alle, online, offline, bekannt und unbekannt |
 | Ereignis **Neues Gerät** | Löst aus, wenn WatchYourLAN ein Gerät zum ersten Mal findet. Attribute: `name`, `ip`, `mac`, `vendor`, `interface`, `url` |
 | Knopf **Jetzt scannen** | Startet sofort einen Scan |
 
 - Home Assistant fragt WatchYourLAN alle 30 Sekunden. Wie schnell ein Gerät auftaucht oder verschwindet, hängt deshalb vor allem vom Scan-Intervall in WatchYourLAN ab.
 - Benennst du ein Gerät in WatchYourLAN um, ändert sich auch sein Name in Home Assistant. Löschst du es dort, verschwindet es auch hier.
-- Kennt eine andere Integration ein Gerät mit derselben MAC-Adresse, zeigt Home Assistant beide als ein Gerät.
+- Kennt eine andere Integration ein Gerät mit derselben MAC-Adresse, verknüpft Home Assistant beide miteinander.
+- **Zuletzt gesehen** ändert sich höchstens alle 15 Minuten, solange ein Gerät online ist. Das hält die Datenbank von Home Assistant klein. WatchYourLAN muss dieselbe Zeitzone haben wie Home Assistant, in Docker stellst du sie mit `TZ` ein.
+- Brauchst du eine Entität nicht, deaktiviere sie in ihren Einstellungen.
 - Du kannst einen Geräte-Tracker einer Person zuordnen, zum Beispiel den ihres Handys. Schalte am Handy die private (zufällige) WLAN-Adresse für dein Netzwerk aus, sonst taucht es womöglich immer wieder als neues Gerät auf.
 
 ## Beispiel: eine Nachricht bei jedem neuen Gerät

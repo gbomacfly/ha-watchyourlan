@@ -1,5 +1,11 @@
 {
   "entity": {
+    "binary_sensor": {
+      "host_known": {
+        "default": "mdi:check-network-outline",
+        "state": { "off": "mdi:help-network-outline" }
+      }
+    },
     "button": { "scan": { "default": "mdi:radar" } },
     "device_tracker": {
       "host": { "default": "mdi:lan-connect", "state": { "not_home": "mdi:lan-disconnect" } }
@@ -10,7 +16,11 @@
       "online": { "default": "mdi:lan-connect" },
       "offline": { "default": "mdi:lan-disconnect" },
       "known": { "default": "mdi:check-network-outline" },
-      "unknown": { "default": "mdi:help-network-outline" }
+      "unknown": { "default": "mdi:help-network-outline" },
+      "host_ip": { "default": "mdi:ip-network-outline" },
+      "host_interface": { "default": "mdi:ethernet" },
+      "host_last_seen": { "default": "mdi:clock-check-outline" },
+      "host_ports": { "default": "mdi:door-open" }
     }
   }
 }
