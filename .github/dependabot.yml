@@ -16,6 +16,9 @@ updates:
       interval: "monthly"
     commit-message:
       prefix: "deps(tests)"
+    ignore:
+      # Has to match the Home Assistant version of pytest-homeassistant-custom-component
+      - dependency-name: "habluetooth"
     groups:
       tests:
         patterns: ["*"]
