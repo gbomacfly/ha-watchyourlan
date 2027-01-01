@@ -1,0 +1,16 @@
+{
+  "entity": {
+    "button": { "scan": { "default": "mdi:radar" } },
+    "device_tracker": {
+      "host": { "default": "mdi:lan-connect", "state": { "not_home": "mdi:lan-disconnect" } }
+    },
+    "event": { "new_device": { "default": "mdi:new-box" } },
+    "sensor": {
+      "devices": { "default": "mdi:lan" },
+      "online": { "default": "mdi:lan-connect" },
+      "offline": { "default": "mdi:lan-disconnect" },
+      "known": { "default": "mdi:check-network-outline" },
+      "unknown": { "default": "mdi:help-network-outline" }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: Fehler melden (Deutsch)
+description: Etwas funktioniert nicht wie erwartet
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Du hast ein Sicherheitsproblem gefunden? Melde es bitte nicht hier, siehe [SECURITY.de.md](https://github.com/gbomacfly/ha-watchyourlan/blob/main/SECURITY.de.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: Was ist passiert?
+      description: Was hast du gemacht, was hast du erwartet und was ist stattdessen passiert?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versionen
+      description: Von Home Assistant, WatchYourLAN und dieser Integration
+      placeholder: "Home Assistant 2026.12.4, WatchYourLAN 2.27.0, Integration 1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnosedaten
+      description: Öffne Einstellungen > Geräte & Dienste > WatchYourLAN, wähle im Menü „Diagnosedaten herunterladen“ und zieh die Datei hierher. Private Angaben stehen nicht darin.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Unter Einstellungen > System > Protokolle. Entferne alles Private, zum Beispiel MAC-Adressen oder Gerätenamen.
+      render: shell

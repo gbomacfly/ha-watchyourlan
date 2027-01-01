@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WatchYourLAN",
+        "description": "Verbindet Home Assistant mit einem laufenden WatchYourLAN.",
+        "data": {
+          "url": "Adresse",
+          "verify_ssl": "Zertifikat prüfen",
+          "devices": "Geräte als Entitäten"
+        },
+        "data_description": {
+          "url": "So öffnest du WatchYourLAN im Browser, zum Beispiel http://192.168.1.10:8840. Läuft es als App in Home Assistant, schalte vorher die Option „Direkter Zugriff ohne Login“ der App ein.",
+          "verify_ssl": "Nur bei Adressen mit https wichtig. Schalte es bei einem selbst signierten Zertifikat aus.",
+          "devices": "Bekannte Geräte sind die, die du in WatchYourLAN als bekannt markiert hast. Die Sensoren zählen immer alle Geräte."
+        }
+      },
+      "reconfigure": {
+        "title": "Verbindung ändern",
+        "data": {
+          "url": "Adresse",
+          "verify_ssl": "Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "So öffnest du WatchYourLAN im Browser, zum Beispiel http://192.168.1.10:8840. Läuft es als App in Home Assistant, schalte vorher die Option „Direkter Zugriff ohne Login“ der App ein.",
+          "verify_ssl": "Nur bei Adressen mit https wichtig. Schalte es bei einem selbst signierten Zertifikat aus."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Das ist keine gültige Adresse.",
+      "cannot_connect": "WatchYourLAN ist unter dieser Adresse nicht erreichbar.",
+      "access_refused": "Der Zugriff wurde verweigert. Läuft WatchYourLAN als App in Home Assistant, schalte dort die Option „Direkter Zugriff ohne Login“ ein und starte die App neu. Ist eine Anmeldung vorgeschaltet, nimm eine Adresse ohne Anmeldung.",
+      "not_watchyourlan": "Unter dieser Adresse antwortet etwas anderes, nicht WatchYourLAN."
+    },
+    "abort": {
+      "already_configured": "Dieses WatchYourLAN ist schon eingerichtet.",
+      "reconfigure_successful": "Die Verbindung wurde geändert."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "devices": "Geräte als Entitäten"
+        },
+        "data_description": {
+          "devices": "Bekannte Geräte sind die, die du in WatchYourLAN als bekannt markiert hast. Die Sensoren zählen immer alle Geräte."
+        }
+      }
+    }
+  },
+  "selector": {
+    "devices": {
+      "options": {
+        "all": "Alle Geräte",
+        "known": "Nur bekannte Geräte"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "scan": {
+        "name": "Jetzt scannen"
+      }
+    },
+    "event": {
+      "new_device": {
+        "name": "Neues Gerät",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_device": "Neues Gerät"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "devices": {
+        "name": "Geräte",
+        "unit_of_measurement": "Geräte"
+      },
+      "online": {
+        "name": "Online",
+        "unit_of_measurement": "Geräte"
+      },
+      "offline": {
+        "name": "Offline",
+        "unit_of_measurement": "Geräte"
+      },
+      "known": {
+        "name": "Bekannt",
+        "unit_of_measurement": "Geräte"
+      },
+      "unknown": {
+        "name": "Unbekannt",
+        "unit_of_measurement": "Geräte"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "WatchYourLAN liefert keine Daten: {error}"
+    },
+    "scan_failed": {
+      "message": "Der Scan ließ sich nicht starten: {error}"
+    }
+  }
+}

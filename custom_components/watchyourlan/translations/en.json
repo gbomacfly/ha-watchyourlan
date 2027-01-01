@@ -1,0 +1,110 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "WatchYourLAN",
+        "description": "Connects Home Assistant to a running WatchYourLAN.",
+        "data": {
+          "url": "Address",
+          "verify_ssl": "Check certificate",
+          "devices": "Devices as entities"
+        },
+        "data_description": {
+          "url": "Where you open WatchYourLAN in the browser, for example http://192.168.1.10:8840. If it runs as an app in Home Assistant, turn on the option \"Direct access without login\" of the app first.",
+          "verify_ssl": "Only matters for addresses with https. Turn it off for a self-signed certificate.",
+          "devices": "Known devices are those you marked as known in WatchYourLAN. The sensors always count all devices."
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "url": "Address",
+          "verify_ssl": "Check certificate"
+        },
+        "data_description": {
+          "url": "Where you open WatchYourLAN in the browser, for example http://192.168.1.10:8840. If it runs as an app in Home Assistant, turn on the option \"Direct access without login\" of the app first.",
+          "verify_ssl": "Only matters for addresses with https. Turn it off for a self-signed certificate."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "This is not a valid address.",
+      "cannot_connect": "WatchYourLAN can't be reached at this address.",
+      "access_refused": "Access was refused. If WatchYourLAN runs as an app in Home Assistant, turn on its option \"Direct access without login\" and restart it. If there is a login in front of it, use an address without one.",
+      "not_watchyourlan": "Something else answers at this address, not WatchYourLAN."
+    },
+    "abort": {
+      "already_configured": "This WatchYourLAN is already set up.",
+      "reconfigure_successful": "The connection was changed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "devices": "Devices as entities"
+        },
+        "data_description": {
+          "devices": "Known devices are those you marked as known in WatchYourLAN. The sensors always count all devices."
+        }
+      }
+    }
+  },
+  "selector": {
+    "devices": {
+      "options": {
+        "all": "All devices",
+        "known": "Only known devices"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "scan": {
+        "name": "Scan now"
+      }
+    },
+    "event": {
+      "new_device": {
+        "name": "New device",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_device": "New device"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "devices": {
+        "name": "Devices",
+        "unit_of_measurement": "devices"
+      },
+      "online": {
+        "name": "Online",
+        "unit_of_measurement": "devices"
+      },
+      "offline": {
+        "name": "Offline",
+        "unit_of_measurement": "devices"
+      },
+      "known": {
+        "name": "Known",
+        "unit_of_measurement": "devices"
+      },
+      "unknown": {
+        "name": "Unknown",
+        "unit_of_measurement": "devices"
+      }
+    }
+  },
+  "exceptions": {
+    "update_failed": {
+      "message": "Could not get data from WatchYourLAN: {error}"
+    },
+    "scan_failed": {
+      "message": "Could not start the scan: {error}"
+    }
+  }
+}
