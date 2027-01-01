@@ -27,6 +27,6 @@ To try the integration, copy or link `custom_components/watchyourlan` into the c
 
 ## Releases
 
-The version is in `custom_components/watchyourlan/manifest.json` and both changelogs. A tag such as `v1.0.0` creates the release on GitHub, and HACS offers it as an update.
+The version is in `custom_components/watchyourlan/manifest.json` and both changelogs. A tag such as `v1.0.0` creates the release on GitHub, and the Marketplace of Home Assistant offers it as an update.
 
 This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).

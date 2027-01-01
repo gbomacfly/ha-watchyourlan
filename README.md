@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/gbomacfly/ha-watchyourlan/actions/workflows/ci.yml/badge.svg)](https://github.com/gbomacfly/ha-watchyourlan/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/gbomacfly/ha-watchyourlan)](https://github.com/gbomacfly/ha-watchyourlan/releases)
-[![HACS](https://img.shields.io/badge/HACS-custom%20repository-41BDF5.svg)](https://hacs.xyz)
+[![Marketplace](https://img.shields.io/badge/Marketplace-add%20from%20link-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 This integration brings the devices that [WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN) finds in your network into Home Assistant: who is at home, how many devices are online, and which device is new.
@@ -21,12 +21,14 @@ If WatchYourLAN runs as an app (add-on) in Home Assistant, turn on **Direct acce
 
 ## Installation
 
-### With HACS
+### With the Marketplace
 
-[![Open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gbomacfly&repository=ha-watchyourlan&category=integration)
+[![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gbomacfly&repository=ha-watchyourlan&category=integration)
 
-1. Click the button. Or open HACS, choose **Custom repositories** in the menu at the top right and add `https://github.com/gbomacfly/ha-watchyourlan` with the type **Integration**.
-2. Download **WatchYourLAN** and restart Home Assistant.
+1. Click the button. Or open **Settings > Marketplace**, click **Add from link** at the top right and enter `https://github.com/gbomacfly/ha-watchyourlan`.
+2. Install **WatchYourLAN** and restart Home Assistant.
+
+The Marketplace is part of Home Assistant since 2026.11 and replaces HACS. In Home Assistant 2026.10, open HACS, choose **Custom repositories** in the menu at the top right and add the same address with the type **Integration**.
 
 ### By hand
 
@@ -97,7 +99,7 @@ The event does not trigger for devices that WatchYourLAN finds while Home Assist
 
 ## Removal
 
-Delete WatchYourLAN under **Settings > Devices & services**, then remove it in HACS and restart Home Assistant.
+Delete WatchYourLAN under **Settings > Devices & services**, then uninstall it in the Marketplace and restart Home Assistant.
 
 ## More
 
