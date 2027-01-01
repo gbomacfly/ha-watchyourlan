@@ -2,6 +2,12 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## [1.0.1] - 2027-01-01
+
+### Changed
+
+- The instructions describe the installation through the Marketplace, which replaces HACS since Home Assistant 2026.11. The integration itself is unchanged.
+
 ## [1.0.0] - 2027-01-01
 
 First version.
