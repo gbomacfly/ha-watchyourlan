@@ -2,6 +2,14 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## [1.1.1] - 2027-01-02
+
+### Geändert
+
+- **Bekannt** zeigt Ja oder Nein statt Ein oder Aus.
+- Die Anleitung erklärt, wie du ein Update sofort bekommst, und hat neue Screenshots.
+- Die README sagt, dass eine KI die Integration schreibt.
+
 ## [1.1.0] - 2027-01-01
 
 ### Neu

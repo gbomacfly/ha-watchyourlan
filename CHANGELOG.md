@@ -2,6 +2,14 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## [1.1.1] - 2027-01-02
+
+### Changed
+
+- **Known** shows Yes or No instead of On or Off.
+- The instructions explain how to get an update right away, and have new screenshots.
+- The README says that the integration is written by an AI.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added

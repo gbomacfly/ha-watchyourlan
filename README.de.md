@@ -7,15 +7,20 @@
 [![Marketplace](https://img.shields.io/badge/Marketplace-%C3%BCber%20Link-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace)
 [![Lizenz](https://img.shields.io/badge/Lizenz-MIT-blue.svg)](LICENSE)
 
-Diese Integration bringt die Geräte, die [WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN) in deinem Netzwerk findet, nach Home Assistant: wer zu Hause ist, wie viele Geräte online sind und welches Gerät neu ist.
+Diese Integration bringt die Geräte, die [WatchYourLAN](https://github.com/gbomacfly/WatchYourLAN) in deinem Netzwerk findet, nach Home Assistant: wer zu Hause ist, IP-Adresse und offene Ports jedes Geräts, wie viele Geräte online sind und welches Gerät neu ist.
 
 ![Die Integration in Home Assistant](assets/integration-de.png)
+![Ein Gerät mit IP-Adresse, offenen Ports und mehr](assets/device-de.png)
 ![Sensoren, Scan-Knopf und Ereignis](assets/service-de.png)
+
+> [!WARNING]
+> **Diese Integration schreibt eine KI** (Claude, Anthropic), und **kein Mensch hat den Code Zeile für Zeile geprüft.**
+> Nutzung auf eigene Gefahr, siehe [LICENSE](LICENSE).
 
 ## Voraussetzungen
 
 - Home Assistant 2026.10 oder neuer
-- Ein laufendes [WatchYourLAN](https://gbomacfly.github.io/WatchYourLAN/de/) aus diesem Fork, das Home Assistant erreichen kann. Getestet ist 2.27.0.
+- Ein laufendes [WatchYourLAN](https://gbomacfly.github.io/WatchYourLAN/de/) aus diesem Fork, das Home Assistant erreichen kann. Getestet ist 2.28.0.
 
 Läuft WatchYourLAN als App (Add-on) in Home Assistant, schalte in der Konfiguration der App **Direkter Zugriff ohne Login** ein und starte sie neu. Sonst weist sie die Integration ab. Danach kann jeder in deinem Netzwerk WatchYourLAN ohne Login öffnen.
 
@@ -27,6 +32,8 @@ Läuft WatchYourLAN als App (Add-on) in Home Assistant, schalte in der Konfigura
 
 1. Klicke auf den Knopf. Oder öffne **Einstellungen > Marketplace**, klicke oben rechts auf **Über Link hinzufügen** und gib `https://github.com/gbomacfly/ha-watchyourlan` ein.
 2. Installiere **WatchYourLAN** und starte Home Assistant neu.
+
+Für Repositories, die über einen Link hinzugefügt wurden, braucht der Marketplace ein verbundenes GitHub-Konto, und er sucht nur alle 48 Stunden nach Updates. Willst du sofort aktualisieren, öffne im Marketplace die Seite von WatchYourLAN und wähle oben rechts im Drei-Punkte-Menü den Eintrag zum Installieren einer anderen Version.
 
 Der Marketplace gehört seit 2026.11 zu Home Assistant und ersetzt HACS. In Home Assistant 2026.10 öffnest du HACS, wählst oben rechts im Menü **Benutzerdefinierte Repositories** und fügst dieselbe Adresse mit dem Typ **Integration** hinzu.
 

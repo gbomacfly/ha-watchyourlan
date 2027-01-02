@@ -61,7 +61,11 @@
   "entity": {
     "binary_sensor": {
       "host_known": {
-        "name": "Known"
+        "name": "Known",
+        "state": {
+          "on": "Yes",
+          "off": "No"
+        }
       }
     },
     "button": {
