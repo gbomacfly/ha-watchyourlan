@@ -52,8 +52,9 @@ class Host:
         return cls(
             id=int(data["ID"]),
             mac=str(data["Mac"]).lower(),
-            name=data.get("Name") or "",
-            hostname=(data.get("DNS") or "").rstrip("."),  # "printer.lan."
+            # Older versions of WatchYourLAN stored names from the DNS as "printer.lan."
+            name=(data.get("Name") or "").rstrip("."),
+            hostname=(data.get("DNS") or "").rstrip("."),
             ip=data.get("IP") or "",
             vendor=vendor,
             interface=data.get("Iface") or "",

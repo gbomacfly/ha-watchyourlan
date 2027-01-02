@@ -2,6 +2,12 @@
 
 [English](CHANGELOG.md) · **Deutsch**
 
+## [1.1.2] - 2027-01-02
+
+### Behoben
+
+- Namen wie `printer.lan.` enden nicht mehr mit einem Punkt, auch wenn eine ältere Version von WatchYourLAN sie so gespeichert hat.
+
 ## [1.1.1] - 2027-01-02
 
 ### Geändert

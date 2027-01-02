@@ -134,6 +134,21 @@ async def test_hostname(hass: HomeAssistant, serve, entry) -> None:
     assert trackers(hass) == {"printer.lan"}
 
 
+async def test_stored_name_with_dot(hass: HomeAssistant, serve, entry) -> None:
+    """A name that WatchYourLAN stored with the dot loses it, also afterwards."""
+    registry = dr.async_get(hass)
+    entry.add_to_hass(hass)
+    device = registry.async_get_or_create(
+        config_entry_id=entry.entry_id,
+        connections={(dr.CONNECTION_NETWORK_MAC, host(1)["Mac"].lower())},
+        name="printer.lan.",
+    )
+    serve(host(1, Name="printer.lan.", DNS=""))
+    await setup(hass, entry)
+    assert trackers(hass) == {"printer.lan"}
+    assert registry.async_get(device.id).name == "printer.lan"
+
+
 async def test_sensors(hass: HomeAssistant, serve, entry) -> None:
     """The sensors count devices."""
     serve(host(1, Known=1), host(2), host(3, Now=0))

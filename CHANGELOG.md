@@ -2,6 +2,12 @@
 
 **English** · [Deutsch](CHANGELOG.de.md)
 
+## [1.1.2] - 2027-01-02
+
+### Fixed
+
+- Names such as `printer.lan.` no longer end with a dot, also when an older version of WatchYourLAN stored them that way.
+
 ## [1.1.1] - 2027-01-02
 
 ### Changed
